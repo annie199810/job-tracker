@@ -9,6 +9,13 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/applications', require('./routes/applicationRoutes'));
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  const bad = err.name === 'ValidationError' || err.name === 'CastError';
+  res.status(bad ? 400 : 500).json({ message: bad ? err.message : 'Server error' });
+});
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
