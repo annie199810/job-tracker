@@ -55,8 +55,7 @@ npm run dev
 Open http://localhost:5173
 
 ## Screenshots
-![Login](screenshots/login.png)
-![Dashboard](screenshots/dashboard.png)
+![alt text](screenshots/filters.png) ![alt text](screenshots/login.png) ![alt text](screenshots/dashboard.png) ![alt text](screenshots/entries.png)
 
 ## AI Development Experience
 
